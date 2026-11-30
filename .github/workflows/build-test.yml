@@ -45,7 +45,7 @@ jobs:
         uses: actions/setup-java@v6.3.0
         with:
           java-version: ${{ matrix.jdk }}
-          distribution: 'adopt'
+          distribution: 'corretto'
 
       - name: Build with Ant
         working-directory: ./framework
@@ -73,7 +73,7 @@ jobs:
         uses: actions/setup-java@v6.3.0
         with:
           java-version: 17
-          distribution: 'adopt'
+          distribution: 'corretto'
 
       - name: Build with Ant
         working-directory: ./framework
