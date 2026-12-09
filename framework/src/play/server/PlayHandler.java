@@ -462,25 +462,21 @@ public class PlayHandler extends SimpleChannelInboundHandler<Object> {
 
         boolean keepAlive = isKeepAlive(nettyRequest);
         if (file != null && file.isFile()) {
-            try {
-                nettyResponse = addEtag(nettyRequest, nettyResponse, file);
-                if (nettyResponse.status().equals(HttpResponseStatus.NOT_MODIFIED)) {
+            addEtag(nettyRequest, nettyResponse, file);
+            if (nettyResponse.status().equals(HttpResponseStatus.NOT_MODIFIED)) {
 
-                    Channel ch = ctx.channel();
+                Channel ch = ctx.channel();
 
-                    // Write the initial line and the header.
-                    ChannelFuture writeFuture = ch.writeAndFlush(nettyResponse);
+                // Write the initial line and the header.
+                ChannelFuture writeFuture = ch.writeAndFlush(nettyResponse);
 
-                    if (!keepAlive) {
-                        // Close the connection when the whole content is
-                        // written out.
-                        writeFuture.addListener(ChannelFutureListener.CLOSE);
-                    }
-                } else {
-                    FileService.serve(file, nettyRequest, nettyResponse, ctx, request, response, ctx.channel());
+                if (!keepAlive) {
+                    // Close the connection when the whole content is
+                    // written out.
+                    writeFuture.addListener(ChannelFutureListener.CLOSE);
                 }
-            } catch (Exception e) {
-                throw e;
+            } else {
+                FileService.serve(file, nettyRequest, nettyResponse, ctx, request, response, ctx.channel());
             }
         } else if (is != null) {
             ChannelFuture writeFuture = ctx.channel().writeAndFlush(nettyResponse);
@@ -874,7 +870,7 @@ public class PlayHandler extends SimpleChannelInboundHandler<Object> {
                 } else {
                     File localFile = file.getRealFile();
                     boolean keepAlive = isKeepAlive(nettyRequest);
-                    nettyResponse = addEtag(nettyRequest, nettyResponse, localFile);
+                    addEtag(nettyRequest, nettyResponse, localFile);
 
                     if (nettyResponse.status().equals(HttpResponseStatus.NOT_MODIFIED)) {
                         Channel ch = ctx.channel();
@@ -918,7 +914,7 @@ public class PlayHandler extends SimpleChannelInboundHandler<Object> {
         return HTTP.isModified(etag, last, browserEtag, ifModifiedSince);
     }
 
-    private static FullHttpResponse addEtag(HttpRequest nettyRequest, FullHttpResponse httpResponse, File file) {
+    private static void addEtag(HttpRequest nettyRequest, FullHttpResponse httpResponse, File file) {
         if (Play.mode == Play.Mode.DEV) {
             httpResponse.headers().set(CACHE_CONTROL, "no-cache");
         } else {
@@ -949,7 +945,6 @@ public class PlayHandler extends SimpleChannelInboundHandler<Object> {
                 httpResponse.headers().set(ETAG, etag);
             }
         }
-        return httpResponse;
     }
 
     public static boolean isKeepAlive(HttpMessage message) {
