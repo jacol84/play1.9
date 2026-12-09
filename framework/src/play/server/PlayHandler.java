@@ -116,7 +116,9 @@ public class PlayHandler extends SimpleChannelInboundHandler<Object> {
         }
 
         // Http request
-        if (msg instanceof HttpRequest nettyRequest) {
+        if (msg instanceof HttpRequest) {
+
+            final HttpRequest nettyRequest = (HttpRequest) msg;
 
             // Websocket upgrade
             if (HttpHeaderValues.WEBSOCKET.toString().equalsIgnoreCase(nettyRequest.headers().get(HttpHeaderNames.UPGRADE))) {
