@@ -52,7 +52,8 @@ public class StreamChunkAggregator extends ChannelInboundHandlerAdapter {
                 // Unexpected object - pass through.
                 ctx.fireChannelRead(msg);
             }
-        } else if (msg instanceof HttpContent chunk) {
+        } else if (msg instanceof HttpContent) {
+            HttpContent chunk = (HttpContent) msg;
             boolean last = chunk instanceof LastHttpContent;
             // TODO: If less that threshold then in memory
             if (file != null) {

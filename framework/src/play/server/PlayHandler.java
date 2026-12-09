@@ -164,8 +164,8 @@ public class PlayHandler extends SimpleChannelInboundHandler<Object> {
         }
 
         // Websocket frame
-        if (msg instanceof WebSocketFrame frame) {
-            websocketFrameReceived(ctx, frame);
+        if (msg instanceof WebSocketFrame ) {
+            websocketFrameReceived(ctx, (WebSocketFrame) msg);
         }
 
         if (Logger.isTraceEnabled()) {
@@ -580,7 +580,8 @@ public class PlayHandler extends SimpleChannelInboundHandler<Object> {
         InputStream body = null;
         ByteBuf b = nettyRequest instanceof FullHttpRequest ? ((FullHttpRequest) nettyRequest).content()
                 : Unpooled.EMPTY_BUFFER;
-        if (b instanceof FileChannelBuffer buffer) {
+        if (b instanceof FileChannelBuffer) {
+            FileChannelBuffer buffer = (FileChannelBuffer) b;
             // An error occurred
             Integer max = Integer.valueOf(Play.configuration.getProperty("play.netty.maxContentLength", "-1"));
 
