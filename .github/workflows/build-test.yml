@@ -52,8 +52,6 @@ jobs:
         run: ant test
 
   build:
-    needs:
-      - testing
     runs-on: ubuntu-latest
     name: BUILD ${{ github.sha }}
     steps:
