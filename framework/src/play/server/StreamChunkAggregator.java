@@ -41,7 +41,7 @@ public class StreamChunkAggregator extends ChannelInboundHandlerAdapter {
         if (currentMessage == null) {
             if (msg instanceof HttpRequest) {
                 this.currentMessage = (HttpRequest) msg;
-                if (HttpUtil.isTransferEncodingChunked(m)) {
+                if (HttpUtil.isTransferEncodingChunked(msg)) {
                     this.file = new File(Play.tmpDir, UUID.randomUUID().toString());
                     this.out = new FileOutputStream(file, true);
                 } else {
