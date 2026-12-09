@@ -17,10 +17,9 @@ import java.security.UnrecoverableKeyException;
 import java.security.cert.X509Certificate;
 
 public final class WSSSLContext {
+    private static final X509Certificate[] EMPTY_ACCEPTED_ISSUERS = {};
 
     private static final TrustManager TRUST_ALL_MANAGER = new X509TrustManager() {
-        private static final X509Certificate[] EMPTY_ACCEPTED_ISSUERS = {};
-
         @Override
         public void checkClientTrusted(X509Certificate[] x509Certificates, String s) {
         }
