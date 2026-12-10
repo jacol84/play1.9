@@ -64,7 +64,6 @@ public class HttpServerPipelineFactory extends ChannelInitializer<Channel> {
     }
 
     protected ChannelHandler getInstance(String name) throws Exception {
-
         Class<?> clazz = classes.computeIfAbsent(name, className -> {
             try {
                 return Class.forName(className);
@@ -73,8 +72,7 @@ public class HttpServerPipelineFactory extends ChannelInitializer<Channel> {
             }
         });
         if (ChannelHandler.class.isAssignableFrom(clazz))
-            return (ChannelHandler)clazz.newInstance(); 
+            return (ChannelHandler)clazz.getDeclaredConstructor().newInstance(); 
         return null;
     }
 }
-
