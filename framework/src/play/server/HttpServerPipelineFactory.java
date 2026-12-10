@@ -10,10 +10,12 @@ import play.exceptions.UnexpectedException;
 
 import java.util.Map;
 import java.util.HashMap;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
 
 public class HttpServerPipelineFactory extends ChannelInitializer<Channel> {
 
-    protected static final Map<String, Class<?>> classes = new HashMap<>();
+    protected static final ConcurrentMap<String, Class<?>> classes = new ConcurrentHashMap<>();
 
     private final String pipelineConfig = Play.configuration.getProperty("play.netty.pipeline", "play.server.FlashPolicyHandler,io.netty.handler.codec.http.HttpRequestDecoder,play.server.StreamChunkAggregator,io.netty.handler.codec.http.HttpResponseEncoder,io.netty.handler.stream.ChunkedWriteHandler,play.server.PlayHandler");
 
@@ -64,15 +66,17 @@ public class HttpServerPipelineFactory extends ChannelInitializer<Channel> {
     }
 
     protected ChannelHandler getInstance(String name) throws Exception {
-        Class<?> clazz = classes.computeIfAbsent(name, className -> {
+        String normalizedName = name.trim();
+        Class<?> clazz = classes.computeIfAbsent(normalizedName, className -> {
             try {
                 return Class.forName(className);
             } catch (ClassNotFoundException e) {
                 throw new UnexpectedException(e);
             }
         });
-        if (ChannelHandler.class.isAssignableFrom(clazz))
-            return (ChannelHandler)clazz.getDeclaredConstructor().newInstance(); 
+        if (ChannelHandler.class.isAssignableFrom(clazz)) {
+            return (ChannelHandler) clazz.getDeclaredConstructor().newInstance();
+        }
         return null;
     }
 }
