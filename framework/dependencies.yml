@@ -82,7 +82,7 @@ require:    &allDependencies
     - io.netty -> netty-codec-http2 4.2.21.Final
     - io.netty -> netty-handler-proxy 4.2.21.Final
     - io.netty -> netty-codec-socks 4.2.21.Final
-    - org.postgresql -> postgresql 42.7.7
+    - org.postgresql -> postgresql 42.7.15
     - org.slf4j -> slf4j-api 2.0.17
     - org.apache.logging.log4j -> log4j-slf4j2-impl 2.23.1
     - org.yaml -> snakeyaml 2.4
